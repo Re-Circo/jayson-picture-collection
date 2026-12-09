@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jayson memory pictures</title>
+  <h1>Ramos Jap Jayson T.
+  <h2> BSBA FM 2A
+  <style>
+    body {
+      background: #111827;
+      color: white;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      color: #facc15;
+    }
+    #gallery {
+    
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .card {
+      background: #1f2937;
+      border: 2px solid #3b82f6;
+      padding: 10px;
+      width: 200px;
+    }
+    .card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+    .card p {
+      margin: 8px 0 0 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Jayson pictures collection </h1>
+  <p>Choose your pictures:</p>
+
+  <input type="file" id="picker" accept="image/*" multiple>
+
+  <div id="gallery"></div>
+
+  <script>
+    var picker = document.getElementById("picker");
+    var gallery = document.getElementById("gallery");
+
+    picker.addEventListener("change", function () {
+      for (var i = 0; i < picker.files.length; i++) {
+        var file = picker.files[i];
+
+        var card = document.createElement("div");
+        card.className = "card";
+
+        var img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+
+        var name = document.createElement("p");
+        name.textContent = file.name;
+
+        card.appendChild(img);
+        card.appendChild(name);
+        gallery.appendChild(card);
+      }
+    });
+  </script>
+
+</body>
+</html>>
